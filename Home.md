@@ -9,4 +9,14 @@ You will need to supply runtime options to the constructor of class `CorfuRuntim
        +"--c <corfu-config>       The confguration string for Corfu [default:localhost:9000]\n";
 
     Map<String, Object> opts = new Docopt(doc).parse(args);
+    CorfuRuntime runtime = new CorfuRuntime((String)opts.get("-c"))
+                        .connect();
 
+2. Next, open a stream. The stream has a unique name (a String), and an associated class-type of the object it backs. The first time the stream is opened by any application, the stream is created, and an object is instantiated with no initial value. For example, to associate an Integer with a Corfu stream named "SimpleCounterExample", do as follows:
+
+      Integer SharedCounter = runtime.getObjectsView().build()
+                .setType(Integer.class)
+                .setStreamName("SimpleCounterExample")
+                .open();
+  
+After this call, there is a shared counter that applications may manipulate.
