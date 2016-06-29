@@ -5,7 +5,7 @@ Corfu applications must start by instantiating a `CorfuRuntime` object. This obj
 There are three deployment scenarios. We will start with the easiest one, a test deployment. Later, we discuss how to deploy a full Corfu service within a single JVM, and finally, how to deploy a distributed Corfu service.
 
 
-1. Create a test CorfuRuntime
+### A test CorfuRuntime
 
 To bring up a test environment, define a test class which extends `AbstractViewTest` as follows:
 
@@ -21,7 +21,7 @@ To bring up a test environment, define a test class which extends `AbstractViewT
       }
    }
 
-2. Create a shared data-structure:
+### A shared data-structure
 
 Next, open a stream. A stream has a unique name (a String), and an associated class-type of the object it backs. The first time the stream is opened by any application, the stream is created, and an object is instantiated with no initial value. 
 
@@ -45,14 +45,11 @@ The SharedCounter class is the simplest shared data structure possible, which st
   
       }
 
-Nevertheless, make no mistake it is not a trivial feat! In a few LOC, it is a strictly atomic shared counter.
+Nevertheless, make no mistake it is not a trivial feat! In a few LOC, it is a strictly atomic shared counter, that distributed applications may manipulate.
 
- 
-After this call, there is a shared counter that applications may manipulate.
+### Single JVM runtime deployment
 
-3. Running:
-
-4. Connect with a Corfu service
+### Connecting with a Corfu service
 You will need to supply runtime options to the constructor of class `CorfuRuntime`. The options are passed as a Map<Strong Object>. Do not create the map manually; use the Docopt to convert command-line arguments to an options map, as in (see http://docopt.org for more details):
 
     finalString doc = 
