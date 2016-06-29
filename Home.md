@@ -68,14 +68,16 @@ We are now ready to define our first test. Inside SimpleCounterExample, the foll
 
 ### Single JVM runtime deployment
 
-### Connecting with a Corfu service
-You will need to supply runtime options to the constructor of class `CorfuRuntime`. The options are passed as a Map<Strong Object>. Do not create the map manually; use the Docopt to convert command-line arguments to an options map, as in (see http://docopt.org for more details):
+The Corfu main class `infrastructure.CorfuServer` brings up an entire Corfu service within a single JVM. Invoking it with command line arguments `-ms 9000` brings up an in memory Corfu service which listens on port 9000.    
+
+You will need to build a `CorfuRuntime` object that connects with the single JVM service. The `CorfuRuntime` constructor gets options as a `Map<String, Object>`. Do not create the map manually; use the Docopt to convert command-line arguments to an options map, as in (see http://docopt.org for more details):
 
     finalString doc = 
         "--h --help\n"
-       +"--c <corfu-config>       The confguration string for Corfu [default:localhost:9000]\n";
+       +"--c <corfu-config>       The configuration string for Corfu [default:localhost:9000]\n";
 
     Map<String, Object> opts = new Docopt(doc).parse(args);
     CorfuRuntime runtime = new CorfuRuntime((String)opts.get("-c"))
                         .connect();
 
+Once you have a runtime, the rest of the SimpleCounterExample is the same.
