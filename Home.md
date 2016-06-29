@@ -1,7 +1,40 @@
 ## The A-B-C of writing a Corfu example
 
-1. Create a CorfuRuntime
+Corfu applications must start by instantiating a `CorfuRuntime` object. This object connects with an existing Corfu deployment. The application can use the runtime services, such as logging to the Corfu log, building shared data-structures over the log, and so on.
 
+There are three deployment scenarios. We will start with the easiest one, a test deployment. Later, we discuss how to deploy a full Corfu service within a single JVM, and finally, how to deploy a distributed Corfu service.
+
+
+1. Create a test CorfuRuntime
+
+To bring up a test environment, define a test class which extends `AbstractViewTest` as follows:
+
+    public class MySimpleTest extends AbstractViewTest {
+
+      @Override
+      public String getDefaultConfigurationString() {
+        return getDefaultEndpoint();
+      }
+
+      CorfuRuntime getRuntimeAndConnect() {
+        return getDefaultRuntime();
+      }
+   }
+
+2. Create a shared data-structure:
+
+Next, open a stream. A stream has a unique name (a String), and an associated class-type of the object it backs. The first time the stream is opened by any application, the stream is created, and an object is instantiated with no initial value. For example, to associate an Integer class with a Corfu stream named "SimpleCounterExample", do as follows:
+
+      Integer SharedCounter = runtime.getObjectsView().build()
+         .setType(Integer.class)
+         .setStreamName("SimpleCounterExample")
+         .open();
+  
+After this call, there is a shared counter that applications may manipulate.
+
+3. Running:
+
+4. Connect with a Corfu service
 You will need to supply runtime options to the constructor of class `CorfuRuntime`. The options are passed as a Map<Strong Object>. Do not create the map manually; use the Docopt to convert command-line arguments to an options map, as in (see http://docopt.org for more details):
 
     finalString doc = 
@@ -12,11 +45,3 @@ You will need to supply runtime options to the constructor of class `CorfuRuntim
     CorfuRuntime runtime = new CorfuRuntime((String)opts.get("-c"))
                         .connect();
 
-2. Next, open a stream. The stream has a unique name (a String), and an associated class-type of the object it backs. The first time the stream is opened by any application, the stream is created, and an object is instantiated with no initial value. For example, to associate an Integer with a Corfu stream named "SimpleCounterExample", do as follows:
-
-      Integer SharedCounter = runtime.getObjectsView().build()
-                .setType(Integer.class)
-                .setStreamName("SimpleCounterExample")
-                .open();
-  
-After this call, there is a shared counter that applications may manipulate.
