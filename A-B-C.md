@@ -38,7 +38,7 @@ For example, to associate a SharedCounter class with a Corfu stream named "Simpl
 
 The SharedCounter class is the simplest shared data structure possible, which stores an integer value and has a set/get methods:
 
-        public static class SharedCounter implements ICorfuSMRObject {
+        public static class SharedCounter {
           Integer cnt;
  
           @Accessor
@@ -63,7 +63,7 @@ We are now ready to define our first test. Inside SimpleCounterExample, the foll
 
     // set/get counter value
     cnt.setCnt(44);
-    assert cnt.getCnt() == 44;
+    system.out.println("counter value: " +  cnt.getCnt());
 
 
 ### Single JVM runtime deployment
