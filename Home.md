@@ -23,13 +23,31 @@ To bring up a test environment, define a test class which extends `AbstractViewT
 
 2. Create a shared data-structure:
 
-Next, open a stream. A stream has a unique name (a String), and an associated class-type of the object it backs. The first time the stream is opened by any application, the stream is created, and an object is instantiated with no initial value. For example, to associate an Integer class with a Corfu stream named "SimpleCounterExample", do as follows:
+Next, open a stream. A stream has a unique name (a String), and an associated class-type of the object it backs. The first time the stream is opened by any application, the stream is created, and an object is instantiated with no initial value. 
 
-      Integer SharedCounter = runtime.getObjectsView().build()
-         .setType(Integer.class)
+For example, to associate an Integer class with a Corfu stream named "SimpleCounterExample", do as follows:
+
+      SharedCounter SharedCounter = runtime.getObjectsView().build()
+         .setType(SharedCounter.class)
          .setStreamName("SimpleCounterExample")
          .open();
+
+The SharedCounter class is the simplest shared data structure possible, which stores an integer value and has a set/get methods:
+
+        public static class SharedCounter implements ICorfuSMRObject {
+          Integer cnt;
+ 
+          @Accessor
+          public Integer getCnt() { return cnt; }
   
+          @Mutator
+          public void setCnt(int v) { cnt = v; }
+  
+      }
+
+Nevertheless, make no mistake it is not a trivial feat! In a few LOC, it is a strictly atomic shared counter.
+
+ 
 After this call, there is a shared counter that applications may manipulate.
 
 3. Running:
