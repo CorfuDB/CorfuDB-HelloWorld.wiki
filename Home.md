@@ -23,14 +23,18 @@ To bring up a test environment, define a test class which extends `AbstractViewT
 
 ### A shared data-structure
 
-Next, open a stream. A stream has a unique name (a String), and an associated class-type of the object it backs. The first time the stream is opened by any application, the stream is created, and an object is instantiated with no initial value. 
+Next, open a stream in the runtime. A stream has a unique name (a String), and an associated class-type of the object it backs. The first time the stream is opened by any application, the stream is created, and an object is instantiated with no initial value. 
 
-For example, to associate an Integer class with a Corfu stream named "SimpleCounterExample", do as follows:
+For example, to associate a SharedCounter class with a Corfu stream named "SimpleCounterExample", do as follows:
 
-      SharedCounter SharedCounter = runtime.getObjectsView().build()
+    public SharedCounter getSharedCounter() {
+
+      SharedCounter sharedCounter = runtime.getObjectsView().build()
          .setType(SharedCounter.class)
          .setStreamName("SimpleCounterExample")
          .open();
+      return sharedCounter;
+    }
 
 The SharedCounter class is the simplest shared data structure possible, which stores an integer value and has a set/get methods:
 
@@ -45,17 +49,17 @@ The SharedCounter class is the simplest shared data structure possible, which st
   
       }
 
-Nevertheless, make no mistake it is not a trivial feat! In a few LOC, it is a strictly atomic shared counter, that distributed applications may manipulate.
+Simple as it is, make no mistake: it is not a trivial feat! In a few LOC, it is a strictly atomic shared counter, that distributed applications may manipulate.
 
-### Putting it together: Running a SimpleCounter test
+### Putting it together: Running a SimpleCounterExample test
 
-We are now ready to define our first test. The following code snippet could be a unit test or the main method. Inside IntelliJ, you may run by right-click the method, and hit 'run':
+We are now ready to define our first test. Inside SimpleCounterExample, the following code snippet could be a unit test or the main method. Within IntelliJ, you may run it by simply right-clicking the method, and hitting 'run':
 
     // instantiate a test runtime
-    SimpleCounterExample simpleCounter =  new SimpleCounterExample(getDefaultRuntime());
+    CorfuRuntime runtime = getRuntimeAndConnect();
 
     // open a SharedCounter
-    SimpleCounterExample.SharedCounter cnt = simpleCounter.getSharedCounter();
+    SharedCounter cnt = getSharedCounter();
 
     // set/get counter value
     cnt.setCnt(44);
