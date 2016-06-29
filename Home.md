@@ -47,6 +47,21 @@ The SharedCounter class is the simplest shared data structure possible, which st
 
 Nevertheless, make no mistake it is not a trivial feat! In a few LOC, it is a strictly atomic shared counter, that distributed applications may manipulate.
 
+### Putting it together: Running a SimpleCounter test
+
+We are now ready to define our first test. The following code snippet could be a unit test or the main method. Inside IntelliJ, you may run by right-click the method, and hit 'run':
+
+    // instantiate a test runtime
+    SimpleCounterExample simpleCounter =  new SimpleCounterExample(getDefaultRuntime());
+
+    // open a SharedCounter
+    SimpleCounterExample.SharedCounter cnt = simpleCounter.getSharedCounter();
+
+    // set/get counter value
+    cnt.setCnt(44);
+    assert cnt.getCnt() == 44;
+
+
 ### Single JVM runtime deployment
 
 ### Connecting with a Corfu service
